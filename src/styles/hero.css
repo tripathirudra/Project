@@ -1,0 +1,134 @@
+.hero {
+    min-height: 100vh;
+    padding: 140px 48px 80px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+.hero__bg-blob {
+    position: absolute;
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    filter: blur(60px);
+    pointer-events: none;
+    animation: blobDrift 12s ease-in-out infinite;
+}
+
+.hero__title {
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 6vw, 5rem);
+    font-weight: 900;
+    line-height: 1.08;
+    max-width: 800px;
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 1;
+}
+
+.hero__title .hl-yellow {
+    background: rgba(245, 230, 66, 0.25);
+    border-bottom: 2px solid var(--amber);
+    padding: 0 6px;
+    border-radius: 4px;
+}
+
+.hero__title .hl-pink {
+    background: rgba(232, 58, 58, 0.2);
+    border-bottom: 2px solid var(--red);
+    padding: 0 6px;
+    border-radius: 4px;
+    animation: glowPulseRed 3s ease-in-out infinite;
+}
+
+.hero__title .hl-green {
+    background: rgba(74, 222, 128, 0.2);
+    border-bottom: 2px solid var(--green);
+    padding: 0 6px;
+    border-radius: 4px;
+}
+
+.hero__subtitle {
+    font-size: 15px;
+    color: var(--text-muted);
+    max-width: 420px;
+    line-height: 1.75;
+    margin-bottom: 56px;
+    position: relative;
+    z-index: 1;
+}
+
+
+/* Scattered team photos */
+
+.hero__team {
+    position: relative;
+    width: 100%;
+    height: 360px;
+    max-width: 780px;
+    z-index: 1;
+}
+
+.hero__avatar {
+    position: absolute;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hero__avatar:hover {
+    transform: translateY(-8px) scale(1.08) !important;
+    box-shadow: 0 16px 48px rgba(139, 92, 246, 0.5) !important;
+    border-color: var(--purple);
+    z-index: 10;
+}
+
+
+/* Decorative shapes */
+
+.hero__shape-purple {
+    position: absolute;
+    top: 120px;
+    right: 80px;
+    width: 48px;
+    height: 68px;
+    background: var(--purple);
+    border-radius: 50% 50% 30% 70% / 50% 50% 70% 30%;
+    opacity: 0.9;
+    z-index: 1;
+}
+
+.hero__shape-ring {
+    position: absolute;
+    top: 200px;
+    left: 30px;
+    width: 60px;
+    height: 90px;
+    border-radius: 50% 50% 30% 70% / 50% 50% 70% 30%;
+    border: 2.5px solid var(--red);
+    z-index: 1;
+}
+
+body.light-mode .hero__avatar {
+    border-color: rgba(0, 0, 0, 0.15);
+}
+
+@media (max-width: 768px) {
+    .hero {
+        padding: 120px 20px 60px;
+    }
+    .hero__team {
+        height: 260px;
+    }
+    .hero__shape-purple {
+        right: 20px;
+        top: 80px;
+        width: 32px;
+        height: 48px;
+    }
+}
